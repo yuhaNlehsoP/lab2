@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ texts.title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'favicon/ico.png' %}" type="image/png">
+</head>
+<body class="{{ theme }}-theme">
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🎸🎸🎸HASLA WORKS⚡⚡⚡</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'index' %}">{{ texts.home }}</a></li>
+                    <li class="theme-switcher">
+                        <span>{{ texts.band }}:</span>
+                        <a href="{% url 'set_theme' 'rammstein' %}">🎸</a>
+                        <a href="{% url 'set_theme' 'metallica' %}">⚡</a>
+                    </li>
+                    <li class="language-switcher">
+                        <span>{{ texts.language }}:</span>
+                        <a href="{% url 'set_language' 'ru' %}">RU</a> |
+                        <a href="{% url 'set_language' 'en' %}">EN</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 I LOVE CHICKEN, NIGGA!</p>
+        </div>
+    </footer>
+</body>
+</html>

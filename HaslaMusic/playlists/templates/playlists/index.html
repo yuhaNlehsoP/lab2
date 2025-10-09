@@ -1,0 +1,60 @@
+﻿{% extends 'playlists/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h2>{{ texts.hero_title }}</h2>
+    <p>{{ texts.hero_subtitle }}</p>
+</section>
+
+<section class="create-playlist">
+    <h3>{{ texts.create_playlist }}</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>{{ texts.playlist_name }}:</label>
+            <input type="text" name="playlist_name" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label>{{ texts.description }}:</label>
+            <textarea name="playlist_description" class="form-textarea" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">{{ texts.create }}</button>
+    </form>
+</section>
+
+<section class="recent-playlists">
+    <h3>{{ texts.recent_playlists }}</h3>
+    {% if recent_playlists %}
+    <div class="playlist-list">
+        {% for playlist in recent_playlists %}
+        <div class="playlist-item">
+            <a href="{% url 'playlist_detail' playlist.id %}">{{ playlist.name }}</a>
+            <span class="date">({{ playlist.date }})</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>{{ texts.no_playlists }}</p>
+    {% endif %}
+</section>
+
+<section class="all-playlists">
+    <h3>{{ texts.all_playlists }}</h3>
+    {% if all_playlists %}
+    <div class="playlist-grid">
+        {% for playlist in all_playlists %}
+        <div class="playlist-card">
+            <h4><a href="{% url 'playlist_detail' playlist.id %}">{{ playlist.name }}</a></h4>
+            <p>{{ playlist.description }}</p>
+            <div class="playlist-info">
+                <span>{{ playlist.songs|length }} {{ texts.songs_count }}</span>
+                <span>{{ texts.created }}: {{ playlist.created_at }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>{{ texts.no_created_playlists }}</p>
+    {% endif %}
+</section>
+{% endblock %}

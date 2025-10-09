@@ -1,0 +1,732 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* === СТИЛЬ RAMMSTEIN === */
+.rammstein-theme {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #ffffff;
+}
+
+    .rammstein-theme header {
+        background: rgba(0, 0, 0, 0.9);
+        border-bottom: 2px solid #ff0000;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+
+    .rammstein-theme .playlist-card {
+        background: rgba(26, 26, 26, 0.9);
+        border: 1px solid #333;
+        box-shadow: 0 4px 15px rgba(255, 0, 0, 0.2);
+    }
+
+    /* Шапка Rammstein */
+    .rammstein-theme header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ff0000, #000000, #ff0000);
+    }
+
+    .rammstein-theme .logo h1 {
+        color: #ff0000;
+        text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+
+    /* Навигация Rammstein */
+    .rammstein-theme nav a {
+        border: 1px solid #333;
+        color: #ffffff;
+    }
+
+        .rammstein-theme nav a:hover {
+            background: #ff0000;
+            color: #000000;
+            border-color: #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+
+    /* Баннер Rammstein */
+    .rammstein-theme .hero {
+        background: rgba(255, 0, 0, 0.1);
+        border: 1px solid #333;
+    }
+
+        .rammstein-theme .hero::before {
+            content: '♱';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10rem;
+            color: rgba(255, 0, 0, 0.1);
+            z-index: -1;
+        }
+
+        .rammstein-theme .hero h2 {
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+        }
+
+    /* Формы Rammstein */
+    .rammstein-theme .form-input,
+    .rammstein-theme .form-textarea {
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid #333;
+    }
+
+        .rammstein-theme .form-input:focus,
+        .rammstein-theme .form-textarea:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+    .rammstein-theme label {
+        color: #ff0000;
+    }
+
+    /* Кнопки Rammstein */
+    .rammstein-theme .btn-primary {
+        background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+        color: #000000;
+    }
+
+        .rammstein-theme .btn-primary:hover {
+            background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+        }
+
+    /* Карточки плейлистов Rammstein */
+    .rammstein-theme .playlist-card::before {
+        content: '🎸';
+        background: #ff0000;
+        color: #000000;
+    }
+
+    .rammstein-theme .playlist-card:hover {
+        box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+        border-color: #ff0000;
+    }
+
+    .rammstein-theme .playlist-card h4,
+    .rammstein-theme .playlist-card h4 a {
+        color: #ff0000;
+    }
+
+        .rammstein-theme .playlist-card h4 a:hover {
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+        }
+
+    /* Заголовок плейлиста Rammstein */
+    .rammstein-theme .playlist-header {
+        border-bottom: 3px solid #ff0000;
+    }
+
+        .rammstein-theme .playlist-header h2 {
+            color: #ff0000;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+    /* Секции Rammstein */
+    .rammstein-theme .songs-section,
+    .rammstein-theme .add-songs-section {
+        background: rgba(26, 26, 26, 0.8);
+        border: 1px solid #333;
+    }
+
+        .rammstein-theme .songs-section h3,
+        .rammstein-theme .add-songs-section h3 {
+            color: #ff0000;
+            border-bottom: 2px solid #ff0000;
+        }
+
+    /* Песни Rammstein */
+    .rammstein-theme .song-item:hover {
+        background: rgba(255, 0, 0, 0.1);
+        border-color: #ff0000;
+    }
+
+    .rammstein-theme .song-duration {
+        color: #ff0000;
+    }
+
+    /* Опции песен Rammstein */
+    .rammstein-theme .song-option:hover {
+        background: rgba(255, 0, 0, 0.1);
+    }
+
+    /* Подвал Rammstein */
+    .rammstein-theme footer {
+        border-top: 3px solid #ff0000;
+        background: rgba(0, 0, 0, 0.9);
+    }
+
+/* === СТИЛЬ METALLICA === */
+.metallica-theme {
+    background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
+    color: #cccccc;
+}
+
+    .metallica-theme header {
+        background: rgba(10, 10, 10, 0.95);
+        border-bottom: 2px solid #ffd700;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .metallica-theme .playlist-card {
+        background: rgba(42, 42, 42, 0.9);
+        border: 1px solid #555;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+    }
+
+    /* Шапка Metallica */
+    .metallica-theme header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ffd700, #000000, #ffd700);
+    }
+
+    .metallica-theme .logo h1 {
+        color: #ffd700;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Навигация Metallica */
+    .metallica-theme nav a {
+        border: 1px solid #555;
+        color: #cccccc;
+    }
+
+        .metallica-theme nav a:hover {
+            background: #ffd700;
+            color: #000000;
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+
+    /* Баннер Metallica */
+    .metallica-theme .hero {
+        background: rgba(255, 215, 0, 0.1);
+        border: 1px solid #555;
+    }
+
+        .metallica-theme .hero::before {
+            content: '⚡';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10rem;
+            color: rgba(255, 215, 0, 0.1);
+            z-index: -1;
+        }
+
+        .metallica-theme .hero h2 {
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+        }
+
+    /* Формы Metallica */
+    .metallica-theme .form-input,
+    .metallica-theme .form-textarea {
+        background: rgba(10, 10, 10, 0.8);
+        border: 1px solid #555;
+    }
+
+        .metallica-theme .form-input:focus,
+        .metallica-theme .form-textarea:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+    .metallica-theme label {
+        color: #ffd700;
+    }
+
+    /* Кнопки Metallica */
+    .metallica-theme .btn-primary {
+        background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+        color: #000000;
+    }
+
+        .metallica-theme .btn-primary:hover {
+            background: linear-gradient(135deg, #b8860b 0%, #8b6914 100%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+        }
+
+    /* Карточки плейлистов Metallica */
+    .metallica-theme .playlist-card::before {
+        content: '⚡';
+        background: #ffd700;
+        color: #000000;
+    }
+
+    .metallica-theme .playlist-card:hover {
+        box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        border-color: #ffd700;
+    }
+
+    .metallica-theme .playlist-card h4,
+    .metallica-theme .playlist-card h4 a {
+        color: #ffd700;
+    }
+
+        .metallica-theme .playlist-card h4 a:hover {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+    /* Заголовок плейлиста Metallica */
+    .metallica-theme .playlist-header {
+        border-bottom: 3px solid #ffd700;
+    }
+
+        .metallica-theme .playlist-header h2 {
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+    /* Секции Metallica */
+    .metallica-theme .songs-section,
+    .metallica-theme .add-songs-section {
+        background: rgba(42, 42, 42, 0.8);
+        border: 1px solid #555;
+    }
+
+        .metallica-theme .songs-section h3,
+        .metallica-theme .add-songs-section h3 {
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+
+    /* Песни Metallica */
+    .metallica-theme .song-item:hover {
+        background: rgba(255, 215, 0, 0.1);
+        border-color: #ffd700;
+    }
+
+    .metallica-theme .song-duration {
+        color: #ffd700;
+    }
+
+    /* Опции песен Metallica */
+    .metallica-theme .song-option:hover {
+        background: rgba(255, 215, 0, 0.1);
+    }
+
+    /* Подвал Metallica */
+    .metallica-theme footer {
+        border-top: 3px solid #ffd700;
+        background: rgba(10, 10, 10, 0.9);
+    }
+
+/* ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ ТЕМ */
+header {
+    padding: 1.5rem 0;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+    header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+.logo h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 0;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+    .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 0;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+    .form-input:focus, .form-textarea:focus {
+        outline: none;
+    }
+
+label {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.playlist-card {
+    padding: 2rem;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+    .playlist-card::before {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    .playlist-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .playlist-card h4 {
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+
+        .playlist-card h4 a {
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    .playlist-card p {
+        margin-bottom: 1rem;
+        line-height: 1.5;
+    }
+
+.playlist-info {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    border-top: 1px solid;
+    padding-top: 1rem;
+}
+
+.rammstein-theme .playlist-info {
+    color: #666;
+    border-color: #333;
+}
+
+.metallica-theme .playlist-info {
+    color: #666;
+    border-color: #555;
+}
+
+.playlist-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    position: relative;
+}
+
+    .playlist-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+.playlist-meta {
+    margin-top: 1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rammstein-theme .playlist-meta {
+    color: #cccccc;
+}
+
+.metallica-theme .playlist-meta {
+    color: #cccccc;
+}
+
+.playlist-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.songs-section, .add-songs-section {
+    padding: 2rem;
+}
+
+    .songs-section h3, .add-songs-section h3 {
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding-bottom: 0.5rem;
+    }
+
+.songs-list {
+    margin-top: 1rem;
+}
+
+.song-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid;
+    transition: all 0.3s ease;
+}
+
+    .song-item:last-child {
+        border-bottom: none;
+    }
+
+.rammstein-theme .song-item {
+    border-color: #333;
+}
+
+.metallica-theme .song-item {
+    border-color: #555;
+}
+
+.song-info strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+}
+
+.rammstein-theme .song-info strong {
+    color: #ffffff;
+}
+
+.metallica-theme .song-info strong {
+    color: #ffffff;
+}
+
+.song-info span {
+    font-size: 0.9rem;
+}
+
+.rammstein-theme .song-info span {
+    color: #cccccc;
+}
+
+.metallica-theme .song-info span {
+    color: #cccccc;
+}
+
+.song-duration {
+    font-weight: bold;
+}
+
+.songs-select {
+    margin: 1.5rem 0;
+}
+
+.song-option {
+    padding: 1rem 0;
+    border-bottom: 1px solid;
+    transition: all 0.3s ease;
+}
+
+    .song-option:last-child {
+        border-bottom: none;
+    }
+
+.rammstein-theme .song-option {
+    border-color: #333;
+}
+
+.metallica-theme .song-option {
+    border-color: #555;
+}
+
+.song-option label {
+    color: #ffffff;
+    cursor: pointer;
+    display: block;
+    padding: 0.5rem;
+}
+
+.song-option input[type="radio"] {
+    margin-right: 1rem;
+    transform: scale(1.2);
+}
+
+footer {
+    margin-top: 5rem;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+    footer p {
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+    }
+
+.rammstein-theme footer p {
+    color: #666;
+}
+
+.metallica-theme footer p {
+    color: #666;
+}
+
+/* Анимации */
+@keyframes rammstein-glow {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    }
+
+    100% {
+        text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    }
+}
+
+@keyframes metallica-glow {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    }
+
+    100% {
+        text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+}
+
+.rammstein-theme .logo h1 {
+    animation: rammstein-glow 2s ease-in-out infinite;
+}
+
+.metallica-theme .logo h1 {
+    animation: metallica-glow 2s ease-in-out infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .playlist-content {
+        grid-template-columns: 1fr;
+    }
+
+    header .container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+}
