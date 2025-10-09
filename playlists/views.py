@@ -1,9 +1,28 @@
 from django.shortcuts import render, redirect
-import json
 from datetime import datetime
 
-playlists_storage = []
-next_id = 1
+# Сначала импортируем наш модуль
+try:
+    from .data_storage import load_all_data, save_all_data, update_cookies
+except ImportError:
+    # Если файла еще нет, создадим заглушки
+    def load_all_data():
+        return {
+            'playlists': [],
+            'next_id': 1,
+            'cookies': {
+                'theme': 'rammstein',
+                'language': 'ru',
+                'recent_playlists': []
+            }
+        }
+    
+    def save_all_data(data):
+        return True
+    
+    def update_cookies(data, updates):
+        data['cookies'].update(updates)
+        save_all_data(data)
 
 # Тексты на разных языках
 TEXTS = {
@@ -54,11 +73,24 @@ TEXTS = {
 }
 
 def index(request):
-    global next_id
+    # Загружаем ВСЕ данные из файла
+    data = load_all_data()
     
-    theme = request.COOKIES.get('theme', 'rammstein')
-    language = request.COOKIES.get('language', 'ru')
-    recent_playlists = json.loads(request.COOKIES.get('recent_playlists', '[]'))
+    playlists_storage = data['playlists']
+    next_id = data['next_id']
+    cookies_data = data['cookies']
+    
+    # Приоритет: браузерные куки > файловые куки
+    theme = request.COOKIES.get('theme', cookies_data.get('theme', 'rammstein'))
+    language = request.COOKIES.get('language', cookies_data.get('language', 'ru'))
+    recent_playlists = cookies_data.get('recent_playlists', [])
+    
+    # Обновляем файловые куки если есть браузерные
+    if 'theme' in request.COOKIES or 'language' in request.COOKIES:
+        update_cookies(data, {
+            'theme': theme,
+            'language': language
+        })
     
     songs = [
         {"id": 1, "title": "Schweiss", "artist": "Lindemann", "duration": "3:54"},
@@ -81,9 +113,12 @@ def index(request):
             'created_at': datetime.now().strftime("%Y-%m-%d %H:%M")
         }
         
+        # Сохраняем плейлист в данные
         playlists_storage.append(new_playlist)
-        next_id += 1
+        data['playlists'] = playlists_storage
+        data['next_id'] = next_id + 1
         
+        # Обновляем историю
         recent_playlists.insert(0, {
             'id': new_playlist['id'],
             'name': new_playlist['name'],
@@ -91,8 +126,13 @@ def index(request):
         })
         recent_playlists = recent_playlists[:5]
         
+        data['cookies']['recent_playlists'] = recent_playlists
+        
+        # Сохраняем ВСЕ данные
+        save_all_data(data)
+        
         response = redirect('playlist_detail', playlist_id=new_playlist['id'])
-        response.set_cookie('recent_playlists', json.dumps(recent_playlists), max_age=30*24*60*60)
+        response.set_cookie('recent_playlists', '[]', max_age=30*24*60*60)
         return response
     
     context = {
@@ -106,9 +146,14 @@ def index(request):
     return render(request, 'playlists/index.html', context)
 
 def playlist_detail(request, playlist_id):
+    # Загружаем данные из файла
+    data = load_all_data()
+    playlists_storage = data['playlists']
+    cookies_data = data['cookies']
+    
     playlist = None
     for p in playlists_storage:
-        if p['id'] == playlist_id:
+        if p['id'] == int(playlist_id):
             playlist = p
             break
     
@@ -135,9 +180,11 @@ def playlist_detail(request, playlist_id):
         
         if song_to_add and song_to_add not in playlist['songs']:
             playlist['songs'].append(song_to_add)
+            # Сохраняем изменения
+            save_all_data(data)
     
-    theme = request.COOKIES.get('theme', 'rammstein')
-    language = request.COOKIES.get('language', 'ru')
+    theme = request.COOKIES.get('theme', cookies_data.get('theme', 'rammstein'))
+    language = request.COOKIES.get('language', cookies_data.get('language', 'ru'))
     
     context = {
         'playlist': playlist,
@@ -150,6 +197,9 @@ def playlist_detail(request, playlist_id):
 
 def set_theme(request, theme_name):
     if theme_name in ['rammstein', 'metallica']:
+        data = load_all_data()
+        update_cookies(data, {'theme': theme_name})
+        
         response = redirect('index')
         response.set_cookie('theme', theme_name, max_age=30*24*60*60)
         return response
@@ -157,6 +207,9 @@ def set_theme(request, theme_name):
 
 def set_language(request, lang_code):
     if lang_code in ['ru', 'en']:
+        data = load_all_data()
+        update_cookies(data, {'language': lang_code})
+        
         response = redirect('index')
         response.set_cookie('language', lang_code, max_age=30*24*60*60)
         return response
