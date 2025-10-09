@@ -1,0 +1,50 @@
+﻿{% extends 'playlists/base.html' %}
+
+{% block content %}
+<div class="playlist-header">
+    <h2>{{ playlist.name }}</h2>
+    <p>{{ playlist.description }}</p>
+    <div class="playlist-meta">
+        {{ texts.created }}: {{ playlist.created_at }} | {{ texts.songs_count }}: {{ playlist.songs|length }}
+    </div>
+</div>
+
+<div class="playlist-content">
+    <div class="songs-section">
+        <h3>{{ texts.songs_in_playlist }}</h3>
+        {% if playlist.songs %}
+        <div class="songs-list">
+            {% for song in playlist.songs %}
+            <div class="song-item">
+                <div class="song-info">
+                    <strong>{{ song.title }}</strong>
+                    <span>{{ song.artist }}</span>
+                </div>
+                <div class="song-duration">{{ song.duration }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>{{ texts.no_songs }}</p>
+        {% endif %}
+    </div>
+
+    <div class="add-songs-section">
+        <h3>{{ texts.add_songs }}</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="songs-select">
+                {% for song in all_songs %}
+                <div class="song-option">
+                    <label>
+                        <input type="radio" name="song_id" value="{{ song.id }}">
+                        {{ song.title }} - {{ song.artist }} ({{ song.duration }})
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn-primary">{{ texts.add_selected }}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
